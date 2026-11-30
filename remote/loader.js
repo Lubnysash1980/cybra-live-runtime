@@ -59,7 +59,7 @@ export class RemoteLoader {
         }
 
         // Only self-contained modules are allowed; relative imports are not supported in data URLs.
-        if (/^\s*import\s/m.test(source) || /\bimport\s*\(/.test(source)) {
+        if (/^\s*import\s/m.test(source) || /\bimport\s*\(/.test(source) || /\bexport\s+(?:\*|\{[\s\S]*?\})\s+from\b/.test(source)) {
             throw new Error("Remote modules may not import additional code");
         }
 
